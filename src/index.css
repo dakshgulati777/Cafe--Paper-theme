@@ -1,0 +1,336 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Reenie+Beanie&family=Outfit:wght@100..900&display=swap');
+
+:root {
+  /* Off-white and High-Contrast Charcoal colors */
+  --bg-warm-ivory: #FAF9F5;
+  --color-cream: #F5F4EE;
+  --color-sand: #E6E3DB;
+  --color-beige: #D5D1C5;
+  --color-espresso: #1A1A1A;
+  --color-espresso-rgb: 26, 26, 26;
+  --color-charcoal: #2A2A2A;
+  --color-gold: #E6B800; /* Mustard yellow accent */
+  --color-red: #D93838;  /* Tomato red accent */
+  
+  --font-serif: 'Outfit', sans-serif; /* Sophisticated bold headings */
+  --font-sans: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --font-hand: 'Reenie Beanie', cursive;
+  
+  --cursor-size: 24px;
+}
+
+/* Reset & Scrollbar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  background-color: var(--bg-warm-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+a, button {
+  cursor: none;
+}
+
+/* Paper / Notebook Scrapbook Textures */
+.notebook-paper {
+  background-color: var(--bg-warm-ivory);
+  background-image: 
+    linear-gradient(rgba(26, 26, 26, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 26, 26, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+  position: relative;
+}
+
+.lined-paper {
+  background-color: var(--bg-warm-ivory);
+  background-image: linear-gradient(#dedad2 1px, transparent 1px);
+  background-size: 100% 28px;
+  line-height: 28px;
+  position: relative;
+}
+
+.lined-paper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 60px;
+  width: 2px;
+  height: 100%;
+  background-color: rgba(220, 50, 50, 0.35); /* Red margin line */
+}
+
+/* Film Grain Overlay */
+.film-grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0%25 0%25 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.055'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Snappy Wiggle Animations (sped up for energetic look) */
+.wiggle-hover:hover, .wiggle-always {
+  animation: wiggle-anim 0.15s infinite steps(2);
+}
+
+@keyframes wiggle-anim {
+  0% {
+    filter: url(#wiggle-1);
+  }
+  50% {
+    filter: url(#wiggle-2);
+  }
+  100% {
+    filter: url(#wiggle-1);
+  }
+}
+
+/* Masking Tape Decorator */
+.tape {
+  position: absolute;
+  width: 110px;
+  height: 30px;
+  background-color: rgba(230, 227, 219, 0.85);
+  backdrop-filter: blur(1px);
+  border-left: 2px dashed rgba(26, 26, 26, 0.15);
+  border-right: 2px dashed rgba(26, 26, 26, 0.15);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+  transform: rotate(-5deg);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.tape.vertical {
+  width: 30px;
+  height: 100px;
+  transform: rotate(3deg);
+}
+
+/* Polaroid Card */
+.polaroid {
+  background: #ffffff;
+  padding: 15px 15px 35px 15px;
+  box-shadow: 0 8px 24px rgba(26, 26, 26, 0.08);
+  border: 2px solid var(--color-espresso);
+  border-radius: 4px;
+  transform: rotate(var(--r, 0deg)) translate(var(--x, 0px), var(--y, 0px));
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.25), box-shadow 0.2s ease;
+  cursor: none;
+  position: relative;
+  display: inline-block;
+}
+
+.polaroid:hover {
+  transform: scale(1.05) rotate(calc(var(--r, 0deg) * 0.3)) translate(var(--x, 0px), var(--y, 0px));
+  box-shadow: 0 16px 36px rgba(26, 26, 26, 0.15);
+  z-index: 20;
+}
+
+.polaroid-img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid var(--color-espresso);
+  display: block;
+}
+
+.polaroid-caption {
+  font-family: var(--font-hand);
+  font-size: 2.2rem;
+  color: var(--color-espresso);
+  text-align: center;
+  margin-top: 15px;
+  line-height: 1;
+  font-weight: bold;
+}
+
+/* Coffee Stain Splatter */
+.coffee-stain {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  transform: scale(var(--s, 1)) rotate(var(--r, 0deg));
+}
+
+/* Ripped Paper Edges */
+.rip-edge-top {
+  position: absolute;
+  top: -15px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  fill: var(--bg-warm-ivory);
+  z-index: 5;
+}
+
+.rip-edge-bottom {
+  position: absolute;
+  bottom: -15px;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  fill: var(--bg-warm-ivory);
+  z-index: 5;
+}
+
+/* Smooth Scrolling Setup */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis-smooth {
+  scroll-behavior: initial;
+}
+
+.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+
+.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Magnetic Button Wrapper */
+.magnetic-btn {
+  display: inline-block;
+  position: relative;
+  transition: transform 0.15s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Custom UI Elements (Higher Contrast) */
+.custom-btn {
+  background-color: var(--color-espresso);
+  color: var(--bg-warm-ivory);
+  border: 2px solid var(--color-espresso);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 14px 28px;
+  border-radius: 4px; /* Blocky comic style */
+  position: relative;
+  overflow: hidden;
+  box-shadow: 4px 4px 0px var(--color-gold); /* energetic drop shadow */
+  transition: background-color 0.2s, color 0.2s, transform 0.1s, box-shadow 0.1s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-btn:hover {
+  background-color: var(--bg-warm-ivory);
+  color: var(--color-espresso);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--color-gold);
+}
+
+.custom-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px var(--color-gold);
+}
+
+.custom-btn-secondary {
+  background-color: transparent;
+  color: var(--color-espresso);
+  border: 2.5px dashed var(--color-espresso);
+  box-shadow: none;
+}
+
+.custom-btn-secondary:hover {
+  background-color: var(--color-cream);
+  color: var(--color-espresso);
+  box-shadow: 4px 4px 0px var(--color-espresso);
+}
+
+/* Text Highlight Doodle */
+.highlight-text {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.highlight-text::after {
+  content: '';
+  position: absolute;
+  bottom: 0px;
+  left: -5px;
+  width: calc(100% + 10px);
+  height: 40%;
+  background-color: rgba(230, 184, 0, 0.4); /* energetic gold highlight */
+  z-index: -1;
+  transform: rotate(-1deg);
+  border-radius: 2px;
+}
+
+.highlight-text-red {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.highlight-text-red::after {
+  content: '';
+  position: absolute;
+  bottom: 0px;
+  left: -5px;
+  width: calc(100% + 10px);
+  height: 40%;
+  background-color: rgba(217, 56, 56, 0.3); /* red highlight */
+  z-index: -1;
+  transform: rotate(1deg);
+  border-radius: 2px;
+}
+
+/* Night Mode Styles (High Contrast Dark) */
+body.night-mode {
+  --bg-warm-ivory: #151515;
+  --color-cream: #1E1E1E;
+  --color-sand: #2C2C2C;
+  --color-beige: #3C3C3C;
+  --color-espresso: #FAF9F5;
+  --color-espresso-rgb: 250, 249, 245;
+  --color-charcoal: #FAF9F5;
+  --color-gold: #FFCC00;
+  --color-red: #F54E4E;
+}
+
+body.night-mode .notebook-paper {
+  background-color: #151515;
+  background-image: 
+    linear-gradient(rgba(250, 249, 245, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(250, 249, 245, 0.05) 1px, transparent 1px);
+}
+
+body.night-mode .lined-paper {
+  background-color: #151515;
+  background-image: linear-gradient(rgba(250, 249, 245, 0.08) 1px, transparent 1px);
+}
+
+body.night-mode .polaroid {
+  background: #1C1C1C;
+  border-color: var(--color-espresso);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+body.night-mode .polaroid-img {
+  border-color: var(--color-espresso);
+  filter: brightness(0.9) contrast(1.1);
+}
+
+body.night-mode .tape {
+  background-color: rgba(44, 44, 44, 0.85);
+  border-color: rgba(250, 249, 245, 0.15);
+}
